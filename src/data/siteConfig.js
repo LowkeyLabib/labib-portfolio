@@ -62,9 +62,9 @@ export const softwareProjects = [
   {
     slug: 'lovegarden',
     year: '2026',
-    screenshot: { src: '/projects/lovegarden-1.png', alt: 'LoveGarden isometric pixel-art garden at night, with glowing lanterns, a pond, a cottage and flower beds' },
+    screenshot: { src: '/projects/lovegarden-1.png', alt: 'LoveGarden isometric pixel-art garden in daylight, with blooming flowers, heart decorations, a pond and a cottage' },
     gallery: [
-      { src: '/projects/lovegarden-2.png', alt: 'LoveGarden garden in daylight' },
+      { src: '/projects/lovegarden-2.png', alt: 'LoveGarden garden at night, lit by glowing lanterns' },
       { src: '/projects/lovegarden-3.png', alt: 'LoveGarden decoration store with items priced in LovePoints' },
     ],
     name: 'LoveGarden',
