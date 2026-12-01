@@ -62,7 +62,11 @@ export function SkillsTools() {
 }
 
 export function ZeroGhee() {
-  const psySim = softwareProjects.find(project => project.slug === 'psysim');
+  const teamProjects = [
+    { slug: 'anubicidepro', label: 'First commercial product: AnubicidePro' },
+    { slug: 'psysim', label: 'Collaborative project: PsySim' },
+  ].map(item => ({ ...item, project: softwareProjects.find(project => project.slug === item.slug) }))
+    .filter(item => item.project);
 
   return (
     <div className="team-panel" data-reveal>
@@ -72,7 +76,12 @@ export function ZeroGhee() {
           <img className="rounded-lg" src="/projects/zeroghee-logo.png" alt="" width={80} height={80} loading="lazy" />
           <h3>ZeroGhee</h3>
         </div>
-        <Link className="text-link portfolio-section-link" to={projectPath(psySim)}>Collaborative project: PsySim</Link>
+        <p className="team-summary">An independent software development team of Labib Hasan and Faiaz Ul Islam, building and shipping our own software products.</p>
+        <ul className="team-projects">
+          {teamProjects.map(({ slug, label, project }) => (
+            <li key={slug}><Link className="text-link portfolio-section-link" to={projectPath(project)}>{label}</Link></li>
+          ))}
+        </ul>
       </div>
       <dl>
         <div><dt>Labib Hasan <span>(LowkeyLabib)</span></dt><dd>Frontend, UI/UX, Integration</dd></div>
@@ -98,27 +107,33 @@ export function ShowcasePreview({ screenshot }) {
   );
 }
 
-function ShowcaseCard({ project, concept = false }) {
-  const links = concept ? [{ label: 'Live Demo', href: project.liveUrl }] : project.links;
+function ShowcaseCard({ project, web = false }) {
+  const concept = web && project.isConcept !== false;
+  const featured = web && !concept;
+  const links = web ? [{ label: concept ? 'Live Demo' : 'Visit website', href: project.liveUrl }] : project.links;
   const tags = project.technologies ?? project.techniques;
 
   return (
-    <article className="showcase-card" data-reveal>
+    <article className={`showcase-card${featured ? ' showcase-card-featured' : ''}`} data-reveal>
       <ShowcasePreview screenshot={project.screenshot} />
       <div className="showcase-card-body">
         <div className="showcase-badges">
           <span className="showcase-category">{project.category}</span>
           {concept && <span className="showcase-concept">Concept website</span>}
+          {featured && <span className="showcase-concept">Live product website</span>}
         </div>
         <h3>{project.name}</h3>
-        <p className="showcase-description">{concept ? project.showcaseDescription : project.description}</p>
+        <p className="showcase-description">{web ? (featured ? project.description : project.showcaseDescription) : project.description}</p>
         {project.collaboration && (
           <div className="showcase-credit">
             <p>{project.collaboration}</p>
             {project.role && <p><strong>My role:</strong> {project.role}</p>}
           </div>
         )}
-        {!concept && tags?.length > 0 && (
+        {featured && project.role && (
+          <div className="showcase-credit"><p><strong>My role:</strong> {project.role}</p></div>
+        )}
+        {(!web || featured) && tags?.length > 0 && (
           <TechnologyList items={tags} />
         )}
         <div className="showcase-links">
@@ -128,7 +143,7 @@ function ShowcaseCard({ project, concept = false }) {
               </a>
             ))}
           <Link className="text-link" to={projectPath(project)}>
-            {concept ? 'Case study' : 'Project details'}<span className="sr-only"> for {project.name}</span>
+            {web ? 'Case study' : 'Project details'}<span className="sr-only"> for {project.name}</span>
           </Link>
         </div>
       </div>
@@ -136,10 +151,10 @@ function ShowcaseCard({ project, concept = false }) {
   );
 }
 
-export function ProjectShowcase({ items, concept = false }) {
+export function ProjectShowcase({ items, web = false }) {
   return (
-    <div className={`showcase-grid${concept ? ' showcase-grid-web' : ''}`}>
-      {items.map(project => <ShowcaseCard key={project.slug} project={project} concept={concept} />)}
+    <div className={`showcase-grid${web ? ' showcase-grid-web' : ''}`}>
+      {items.map(project => <ShowcaseCard key={project.slug} project={project} web={web} />)}
     </div>
   );
 }
@@ -171,10 +186,10 @@ export default function PortfolioHome({ contact }) {
       <PortfolioSection
         id="selected-work"
         title="Web Design & Development"
-        description="Three independent concept websites created for this portfolio without a client commission."
+        description="The live website I built for AnubicidePro, plus three independent concept websites created for this portfolio without a client commission."
         action={<Link className="text-link portfolio-section-link" to="/work#web-projects">All web projects</Link>}
       >
-        <ProjectShowcase items={projects} concept />
+        <ProjectShowcase items={projects} web />
         <Link className="text-link portfolio-section-link web-services-link" to="/services">Explore web services</Link>
       </PortfolioSection>
 

@@ -4,9 +4,15 @@ import { allProjects, projectPath } from '../data/siteConfig';
 import { ShowcasePreview, TechnologyList } from './PortfolioHome';
 
 export default function ProjectDetail({ project }) {
-  const isConcept = project.group === 'web';
-  const related = allProjects.filter(item => item.group === project.group && item.slug !== project.slug);
-  const backTo = isConcept ? '/work#web-projects' : '/work#software-list';
+  const isWeb = project.group === 'web';
+  const isConcept = isWeb && project.isConcept !== false;
+  const relatedSlugs = { anubicidepro: 'anubicide-website', 'anubicide-website': 'anubicidepro' };
+  const crossLink = allProjects.find(item => item.slug === relatedSlugs[project.slug]);
+  const related = [
+    ...(crossLink ? [crossLink] : []),
+    ...allProjects.filter(item => item.group === project.group && item.slug !== project.slug),
+  ];
+  const backTo = isWeb ? '/work#web-projects' : '/work#software-list';
 
   return (
     <article className="project-detail shell">
@@ -17,6 +23,7 @@ export default function ProjectDetail({ project }) {
         <div className="showcase-badges">
           <span className="showcase-category">{project.category}</span>
           {isConcept && <span className="showcase-concept">Independent concept website</span>}
+          {isWeb && !isConcept && <span className="showcase-concept">Live product website</span>}
           {project.year && <span className="showcase-concept">{project.year}</span>}
         </div>
         <h1>{project.name}</h1>

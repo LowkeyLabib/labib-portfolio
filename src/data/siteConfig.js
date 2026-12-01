@@ -14,6 +14,7 @@ export const siteConfig = {
   introduction: "I'm a software engineering student building applications, interactive experiences and websites using modern tools and AI-assisted workflows.",
   about: [
     "I’m Labib Hasan, also known as LowkeyLabib. I study software engineering at Daffodil International University and enjoy taking an idea far enough that someone can actually use it.",
+    "With Faiaz Ul Islam, I run ZeroGhee, an independent software development team. Our first commercial product is AnubicidePro, and I built its website on my own.",
     "I’m drawn to interactive projects where small design and engineering decisions shape how the whole thing feels. I use AI-assisted tools to explore options, prototype, and debug faster, then review and test what goes into the project.",
   ],
   technologies: ['JavaScript', 'HTML', 'CSS', 'React', 'Tailwind CSS', 'React Native', 'Expo', 'SQLite'],
@@ -73,23 +74,60 @@ export const softwareProjects = [
     techniques: ['Pixel art'],
   },
   {
-    slug: 'anubicide',
-    screenshot: { src: '/projects/anubicide-1.png', alt: 'Anubicide desktop control panel' },
+    slug: 'anubicidepro',
+    year: '2026',
+    screenshot: { src: '/projects/anubicidepro-1.webp', alt: 'AnubicidePro session dashboard: PokeNexus Godot connected, 412 encounters, 398 wins, 2 hours 41 minutes run time and a live activity log' },
     gallery: [
-      { src: '/projects/anubicide-2.png', alt: 'Anubicide settings dialog' },
+      { src: '/projects/anubicidepro-2.webp', alt: 'AnubicidePro Battle Tower Beta: the visual arena, battle session stats and two squads with items, abilities and moves' },
+      { src: '/projects/anubicidepro-3.webp', alt: 'AnubicidePro in Compact mode with the session counters and activity log' },
     ],
-    name: 'Anubicide',
-    category: 'Desktop Automation',
-    description: 'Desktop software with visual detection, configurable automation, and account and session management.',
-    overview: 'Anubicide brings visual detection, automation settings, and account and session controls into a desktop application.',
-    features: ['Visual detection', 'Configurable automation', 'Account and session management'],
-    techniques: ['Visual detection'],
+    name: 'AnubicidePro',
+    category: 'Commercial Desktop Software',
+    description: 'A Windows automation suite for the game PokeNexus with a hybrid battle AI, rule-based catching, shiny hunting, fishing, healing, and auto reconnect.',
+    collaboration: 'The first commercial product of ZeroGhee, my independent software development team with Faiaz Ul Islam.',
+    role: 'Co-developer at ZeroGhee. I also designed and built the product website on my own.',
+    overview: 'AnubicidePro plays PokeNexus on Windows while the player is away. It works only from the screen: it reads the game window and presses keys like a person would, without injecting code or touching game memory. It supports both the new Godot client and the original Unity client, and it succeeds Anubicide, the earlier desktop tool I built on my own.',
+    objective: 'Turn a solo automation tool into a paid product that can handle long, unattended sessions and that people can trust enough to subscribe to.',
+    approach: 'A hybrid battle AI reads species, HP bars and moves off the screen, then picks each move with a full type chart, a damage calculator and a two-turn lookahead. Every part can be switched on or off. The app opens in a compact window that sits beside the game, expands into a full dashboard, and updates itself from inside the app.',
+    features: [
+      'Hybrid battle AI with a type chart, damage calculator and two-turn lookahead, plus a simpler Fast Rule mode',
+      'Per-species encounter rules: Catch, Run, AI, move 1–4 or Pause, with ball limits and EV targets',
+      'Shiny, elite, legendary and rare Pokémon detection',
+      'Fishing and mining modes (Beta)',
+      'Healing, revives, login and automatic reconnect',
+      'Battle Tower (Beta) with Team Studio, a Smart Builder and 20-battle simulations',
+      'Stop timer, scheduled breaks, global hotkeys and Discord alerts',
+      'Compact and full dashboard views, a built-in guide and one-click in-app updates',
+    ],
+    outcome: 'Launched on 28 November 2026 and shipped 12 releases in its first days, reaching v1.1.1. It is sold as a subscription from $4.67 a month, with a 1-day free trial for new users.',
+    technologies: ['Windows desktop', 'Computer vision', 'Tesseract OCR', 'Microsoft Edge WebView2'],
+    links: [
+      { label: 'Website', href: 'https://anubicide.xyz/' },
+      { label: 'Download', href: 'https://github.com/LowkeyLabib/AnubicidePro-Releases/releases/latest' },
+    ],
   },
 ];
 
 export const projects = [
   {
-    slug: 'noir', number: '01', name: 'NOIR', category: 'Fashion Ecommerce', year: '2026',
+    slug: 'anubicide-website', name: 'Anubicide.xyz', category: 'Product Website', year: '2026', isConcept: false,
+    screenshot: { src: '/projects/anubicide-web-1.png', alt: 'anubicide.xyz homepage hero: The PokeNexus bot that grinds while you are away' },
+    gallery: [
+      { src: '/projects/anubicide-web-2.png', alt: 'anubicide.xyz features section with a live session counter and activity log' },
+      { src: '/projects/anubicide-web-3.png', alt: 'anubicide.xyz pricing section with the free trial banner and four plans' },
+    ],
+    showcaseDescription: 'The official website for AnubicidePro, designed and built single-handedly.',
+    liveUrl: 'https://anubicide.xyz/', repositoryUrl: '',
+    description: 'The live product website for AnubicidePro, ZeroGhee’s first commercial product. I designed and built it on my own: a dark, product-led site with a feature tour, a client comparison, release notes, pricing, an FAQ, a setup guide and dedicated landing pages.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Cloudflare'],
+    role: 'Solo project: design, frontend development, SEO and deployment',
+    objective: 'Give a new commercial desktop product a credible home that explains what it does, answers buyers’ questions, and takes visitors from their first visit to a download or a free trial.',
+    approach: 'Real interface screenshots lead the page, set in the app’s own charcoal-and-crimson palette. The site is static HTML and CSS. A tiny script adds only the mobile menu and copy-to-clipboard, so every page still works without JavaScript. Responsive AVIF and WebP images keep it fast, and a strict Content Security Policy keeps it locked down.',
+    features: ['Feature tour built around real app screenshots', 'Godot vs. original client comparison table', 'Pricing plans and a free-trial flow', 'Setup guide, changelog and FAQ', 'SEO landing pages, a sitemap and structured data', 'Responsive AVIF/WebP images and a strict Content Security Policy'],
+    outcome: 'Live at anubicide.xyz as the official home of AnubicidePro. It serves the downloads, pricing, setup guide and release notes for every update.',
+  },
+  {
+    slug: 'noir', isConcept: true, number: '01', name: 'NOIR', category: 'Fashion Ecommerce', year: '2026',
     screenshot: { src: '/projects/noir-1.png', alt: 'NOIR streetwear storefront homepage' },
     gallery: [
       { src: '/projects/noir-2.png', alt: 'NOIR new arrivals product grid' },
@@ -106,7 +144,7 @@ export const projects = [
     outcome: 'A completed, publicly deployed independent fashion ecommerce concept that brings editorial presentation and an interactive shopping interface together.',
   },
   {
-    slug: 'aura', number: '02', name: 'AURA', category: 'Beauty Ecommerce', year: '2026',
+    slug: 'aura', isConcept: true, number: '02', name: 'AURA', category: 'Beauty Ecommerce', year: '2026',
     screenshot: { src: '/projects/aura-1.png', alt: 'AURA skincare storefront homepage' },
     gallery: [
       { src: '/projects/aura-2.png', alt: 'AURA cleanser collection and filters' },
@@ -123,7 +161,7 @@ export const projects = [
     outcome: 'A completed, publicly deployed independent beauty ecommerce concept pairing refined visual merchandising with practical shopping features.',
   },
   {
-    slug: 'framework', number: '03', name: 'FRAMEWORK', category: 'Creative Studio Website', year: '2026',
+    slug: 'framework', isConcept: true, number: '03', name: 'FRAMEWORK', category: 'Creative Studio Website', year: '2026',
     screenshot: { src: '/projects/framework-1.png', alt: 'FRAMEWORK creative studio homepage' },
     gallery: [
       { src: '/projects/framework-2.png', alt: 'FRAMEWORK studio inquiry form' },
@@ -147,8 +185,8 @@ export const allProjects = [
     ...project,
     group: 'web',
     overview: project.description,
-    role: 'Web design and frontend development',
-    links: [{ label: 'Live Demo', href: project.liveUrl }],
+    role: project.role ?? 'Web design and frontend development',
+    links: [{ label: project.isConcept ? 'Live Demo' : 'Visit website', href: project.liveUrl }],
   })),
 ];
 

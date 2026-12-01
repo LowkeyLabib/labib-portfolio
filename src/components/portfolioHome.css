@@ -286,7 +286,7 @@
   background: var(--surface);
 }
 .team-panel h3 { font-size: clamp(1.6rem, 4vw, 2.3rem); font-weight: 650; letter-spacing: -.05em; margin-top: .4rem; }
-.team-panel dl { display: grid; gap: .85rem; margin: 0; }
+.team-panel dl { display: grid; align-content: start; gap: .85rem; margin: 0; }
 .team-panel dt { font-weight: 600; }
 .team-panel dd, .team-panel dt span { color: var(--muted); font-size: .875rem; }
 .team-panel dd { margin: .2rem 0 0; }
@@ -367,4 +367,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready { transform: none; }
+}
+
+/* ZeroGhee panel */
+.team-summary { color: var(--muted); line-height: 1.6; margin-top: 1rem; max-width: 34rem; }
+.team-projects { display: grid; gap: .35rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+
+/* Live product website: full-width featured card above the concept sites */
+@media (min-width: 851px) {
+  .showcase-card-featured { grid-column: 1 / -1; flex-direction: row; }
+  .showcase-card-featured .showcase-preview { flex: 0 0 58%; border-bottom: 0; border-right: 1px solid var(--line); }
+  .showcase-card-featured .showcase-card-body { justify-content: center; }
+}
+@media (min-width: 701px) and (max-width: 850px) {
+  .showcase-card-featured { grid-column: 1 / -1; }
 }

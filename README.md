@@ -1,6 +1,6 @@
 # LowkeyLabib — Personal Portfolio
 
-A responsive portfolio for Labib Hasan, built with React, Vite, JavaScript, Tailwind CSS, React Router, and Lucide. Includes seven project pages, about, services, contact, and a custom 404 page.
+A responsive portfolio for Labib Hasan, built with React, Vite, JavaScript, Tailwind CSS, React Router, and Lucide. Includes eight project pages, about, services, contact, and a custom 404 page.
 
 ## Local development
 
@@ -13,7 +13,7 @@ Production: `npm run build`. Preview the build: `npm run preview`.
 
 ## Configuration
 
-Edit `src/data/siteConfig.js` for identity, projects, and contact links. Set `siteConfig.linkedin` to a verified LinkedIn profile URL when available. The three website projects are independent concepts.
+Edit `src/data/siteConfig.js` for identity, projects, and contact links. Set `siteConfig.linkedin` to a verified LinkedIn profile URL when available. The Anubicide.xyz website is a live product site (set `isConcept: false`); the other three website projects are independent concepts.
 
 To replace a project's preview, put a real screenshot in `public/projects/` and set its `screenshot` to `{ src: '/projects/example.webp', alt: 'Describe the screen' }`. Add up to two additional screenshots in its `gallery` array using the same format. Empty slots and failed images show a placeholder.
 

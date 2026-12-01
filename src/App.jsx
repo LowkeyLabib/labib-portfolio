@@ -9,7 +9,7 @@ const emailHref = `mailto:${siteConfig.email}`;
 const scrollBehavior = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 const pageMeta = {
   '/': [`${siteConfig.name} — ${siteConfig.title}`, siteConfig.introduction],
-  '/work': ['Projects — Labib Hasan', 'Explore software, interactive experiences, and independent website concepts by LowkeyLabib.'],
+  '/work': ['Projects — Labib Hasan', 'Explore software, interactive experiences, product websites, and independent website concepts by LowkeyLabib.'],
   '/about': ['About — Labib Hasan', siteConfig.introduction],
   '/services': ['Services — Labib Hasan', 'Ecommerce experiences, brand websites, creative portfolios, and frontend development by Labib Hasan.'],
   '/contact': ['Contact — Labib Hasan', 'Contact Labib Hasan to discuss a software, interactive experience, or web project.'],
@@ -113,10 +113,10 @@ function Work() {
         <header className="portfolio-section-heading">
           <div>
             <h2 id="web-projects-title">Web Design &amp; Development</h2>
-            <p>Independent concept websites created for this portfolio.</p>
+            <p>A live product website for AnubicidePro, plus independent concept websites created for this portfolio.</p>
           </div>
         </header>
-        <ProjectShowcase items={projects} concept />
+        <ProjectShowcase items={projects} web />
       </section>
       <ContactCTA />
     </>
